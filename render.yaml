@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: eduksha-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: HUGGINGFACE_API_KEY
+        sync: false
+      - key: HF_MODEL
+        value: mistralai/Mistral-7B-Instruct-v0.3
+      - key: HF_FALLBACK_MODEL
+        value: google/flan-t5-base
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: MAX_RETRIES
+        value: 2
+      - key: RETRY_TIMEOUT
+        value: 10
+      - key: PORT
+        value: 8000
+    healthCheckPath: /api/v1/health
