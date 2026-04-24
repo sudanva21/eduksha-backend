@@ -1,6 +1,7 @@
 """
 Eduksha AI Backend — FastAPI Application
-Production-ready with CORS, logging, retry, and fallback resilience.
+Lightweight version for Render free tier (< 512MB RAM).
+No local ML models — all AI via HuggingFace remote API.
 """
 import os
 import logging
@@ -29,16 +30,7 @@ async def lifespan(app: FastAPI):
     logger.info("🚀 Eduksha AI Backend starting...")
     logger.info(f"   HF Model: {os.getenv('HF_MODEL', 'not set')}")
     logger.info(f"   Port: {os.getenv('PORT', '8000')}")
-
-    # Pre-warm connections — but don't block startup
-    try:
-        from app.services.rag_service import _get_embedder
-        logger.info("   Loading embedding model...")
-        _get_embedder()
-        logger.info("   ✅ Embedding model loaded")
-    except Exception as e:
-        logger.warning(f"   ⚠️ Embedding model not loaded (will use fallback): {e}")
-
+    logger.info("   Mode: Lightweight (remote API only, no local models)")
     yield
     logger.info("Eduksha AI Backend shutting down")
 

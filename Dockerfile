@@ -2,16 +2,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies for PDF/OCR
+# Minimal system deps (only for PDF processing)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    tesseract-ocr \
     libglib2.0-0 \
-    libsm6 \
-    libxext6 \
-    libxrender-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python deps
+# Install Python deps (lightweight — no ML models)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
